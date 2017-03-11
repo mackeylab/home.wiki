@@ -1,0 +1,84 @@
+CFN Website Wiki:  https://cfn.upenn.edu/computing/wiki/doku.php
+
+Contact: Michael Stauffer admin@cfn.med.upenn.edu (Helpful with any questions you may have/help you may need)
+
+#Getting Started
+##Getting an account:
+
+For an account, e-mail Michael with your name, cell phone number, and that you are trying to join the existing linux group for Allyson Mackey and use its shared data directory (Mackey_Lab). CC Allyson so she can approve your request.
+
+
+For a VPN Account, visit https://cfn.upenn.edu/computing/wiki/doku.php?id=accounts_and_vpn and look at the section "get a UPHS account with VPN access". Likely, you do not have a UPHS account yet, and you will have to e-mail Margaret (ryanm@mail.med.upenn.edu) with the following form filled out: CfN2014VPNinstructions
+
+##What you need to download:
+
+-Pulse Secure: http://www.uphs.upenn.edu/network/ --> Penn VPN Preferred (MAC) if connecting from Penn issued computer (i.e. lab computer)
+
+-cx2go: https://cfn.upenn.edu/computing/wiki/doku.php?id=x2go_remote_desktop
+
+-x11 quartz (to open GUI applications like Freeview) : https://www.xquartz.org
+
+##Completing tutorials:
+
+Using the CFN Cluster requires a small amount of knowledge using Linux. There are multiple tutorials on Linux, many of which are included on the CFN wiki website (which is at the top of the page).
+
+http://linuxsurvival.com gives a good tutorial on the basics of Linux and its commands.
+
+Commands to know: http://linuxsurvival.com/command-list/
+
+How to get to the shell (Mac): command+space and search "terminal".
+
+Terminal is where you will type commands to get into the Cluster.
+
+Once you have a cluster account, and you have a VPN account, you can now log onto the cluster!
+
+#Using the Cluster
+##Steps to log on to cluster: 
+
+Connect to the hospital VPN. To do this, there should be a new icon on your top right of your desktop (next to the time), It will have an 'S' on it. Click this, then hover over UPHS, then click connect. You type in your VPN account information here. Note that it may be different than your cluster information. Make sure you are connected.
+Log onto x2goclient. To do this, find the downloaded file and open the application.
+https://cfn.upenn.edu/computing/wiki/doku.php?id=x2go_remote_desktop under "using the x2go client" will help with how to start a session and open a terminal within x2go.
+Once a terminal window is open, you can log onto chead with the command line "ssh-Y chead-local"
+You are now in the terminal and should see something like this!
+
+![(https://web.sas.upenn.edu/mackey-lab/files/2016/08/Screen-Shot-2016-08-05-at-12.10.02-PM-1tncwo3.png)]
+
+
+
+Hooray! From here, you can use the different applications, open Freesurfer, etc., look at different files and go onto the shared data directory for the lab.
+
+##Freesurfer tutorials, tips, & helpful tools:
+
+http://surfer.nmr.mgh.harvard.edu/fswiki/Tutorials
+
+http://vitallongevity.utdallas.edu/cnl/wp-content/uploads/2015/10/FREESURFER_GUIDE_CNL_2015Oct.pdf
+
+The default cluster version of Freesurfer is 5.3.0. Change the line below in your ~/.bash_profile from 5.3.0 to 6.0.0 in order to use version 6.0.
+
+export FREESURFER_HOME=$CFNAPPS/freesurfer/5.3.0
+
+##Using Nipype on the Cluster:
+
+###Set Up
+
+The cluster default installation of Python is 2.6.6. Modify your ~/.bash_profile $PYTHONPATH to point to /share/apps/python/2.7.9, and alias python to Python 2.7.9 with alias python=/share/apps/python/Python-2.7.9 in that file. Also add /share/apps/python/Python-2.7.9/bin to your $PATH variable. Other modifications to your bash_profile file may be necessary to get Python 2.7.9 running as the default version. You want which python to come up with the Python 2.7.9 *
+
+Install the Linux version of Miniconda into your /home directory, and use conda config --add channels conda-forge, conda install nipype to install Nipype. I installed all Nipype strong recommendations through conda install as well. Miniconda will add a line to your .bash_rc file to put it on the path, but the cluster uses the .bash_profile file, so copy that line into your .bash_profile file.
+
+Install NiPy using easy_install-2.7 -d /home/user/miniconda nipy. Before installing Nipy, add the Miniconda directory to $PYTHONPATH.
+
+Some dependencies for running Nipype scripts still weren't found when running nipype.tests().You may want to install pandas, paramiko, dipy, and mock packages through conda install.
+
+Finally, I added the /home/user/miniconda2/bin directory to the beginning of the $PATH variable, so that the default version of Python is that running in Miniconda, rather than the version on the cluster, is found when you run Python commands.
+
+###Usage
+
+You may need to request more memory than the default allotment to run Nipype scripts (specifically, my experience is with the resting state preprocessing script, I requested 15 GBs and it ran). Look up how to do so on the Cluster wiki page.
+
+*These instructions were tested 2.25.17 by Ursula, but may not have all steps included, or some steps may be unnecessary.
+
+Using FreeSurfer on the Cluster:
+
+The default cluster version of Freesurfer is 5.3.0. Change the line below in your ~/.bash_profile from 5.3.0 to 6.0.0 in order to use version 6.0.
+
+export FREESURFER_HOME=$CFNAPPS/freesurfer/5.3.0
