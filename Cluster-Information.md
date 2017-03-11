@@ -41,7 +41,7 @@ https://cfn.upenn.edu/computing/wiki/doku.php?id=x2go_remote_desktop under "usin
 Once a terminal window is open, you can log onto chead with the command line "ssh-Y chead-local"
 You are now in the terminal and should see something like this!
 
-![(https://web.sas.upenn.edu/mackey-lab/files/2016/08/Screen-Shot-2016-08-05-at-12.10.02-PM-1tncwo3.png)]
+(https://web.sas.upenn.edu/mackey-lab/files/2016/08/Screen-Shot-2016-08-05-at-12.10.02-PM-1tncwo3.png)
 
 
 
