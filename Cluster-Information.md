@@ -66,7 +66,7 @@ Install the Linux version of Miniconda into your /home directory on the cluster,
 
 Install NiPy using *easy_install-2.7 -d /home/user/miniconda2 nipy*. Before installing Nipy, add the Miniconda directory (*/home/user/miniconda2/*) to $PYTHONPATH.
 
-Some dependencies for running Nipype scripts still weren't found when running nipype.tests().You may want to install pandas, paramiko, dipy, and mock packages through conda install.
+Some dependencies for running Nipype scripts still weren't found when running nipype.tests(). You may want to install the pandas, paramiko, dipy, and mock packages through *conda install*.
 
 Finally, I added the /home/user/miniconda2/bin directory to the beginning of the $PATH variable, so that the version of Python running in Miniconda, rather than the version on the cluster, is found when you run Python commands.
 
