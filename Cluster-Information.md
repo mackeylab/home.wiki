@@ -41,8 +41,7 @@ https://cfn.upenn.edu/computing/wiki/doku.php?id=x2go_remote_desktop under "usin
 Once a terminal window is open, you can log onto chead with the command line "ssh-Y chead-local"
 You are now in the terminal and should see something like this!
 
-(https://web.sas.upenn.edu/mackey-lab/files/2016/08/Screen-Shot-2016-08-05-at-12.10.02-PM-1tncwo3.png)
-
+![Terminal Screenshot](https://web.sas.upenn.edu/mackey-lab/files/2016/08/Screen-Shot-2016-08-05-at-12.10.02-PM-1tncwo3.png)
 
 
 Hooray! From here, you can use the different applications, open Freesurfer, etc., look at different files and go onto the shared data directory for the lab.
@@ -55,30 +54,25 @@ http://vitallongevity.utdallas.edu/cnl/wp-content/uploads/2015/10/FREESURFER_GUI
 
 The default cluster version of Freesurfer is 5.3.0. Change the line below in your ~/.bash_profile from 5.3.0 to 6.0.0 in order to use version 6.0.
 
-export FREESURFER_HOME=$CFNAPPS/freesurfer/5.3.0
+     export FREESURFER_HOME=$CFNAPPS/freesurfer/6.0.0
 
 ##Using Nipype on the Cluster:
 
 ###Set Up
 
-The cluster default installation of Python is 2.6.6. Modify your ~/.bash_profile $PYTHONPATH to point to /share/apps/python/2.7.9, and alias python to Python 2.7.9 with alias python=/share/apps/python/Python-2.7.9 in that file. Also add /share/apps/python/Python-2.7.9/bin to your $PATH variable. Other modifications to your bash_profile file may be necessary to get Python 2.7.9 running as the default version. You want which python to come up with the Python 2.7.9 *
+The cluster default installation of Python is 2.6.6. Modify your ~/.bash_profile $PYTHONPATH to point to /share/apps/python/2.7.9, and alias python to Python 2.7.9 with *alias python=/share/apps/python/Python-2.7.9* in the same file. Also add /share/apps/python/Python-2.7.9/bin to your $PATH variable. Other modifications to your bash_profile file may be necessary to get Python 2.7.9 running as the default version. You want *which python* to come up with the Python 2.7.9 *
 
-Install the Linux version of Miniconda into your /home directory, and use conda config --add channels conda-forge, conda install nipype to install Nipype. I installed all Nipype strong recommendations through conda install as well. Miniconda will add a line to your .bash_rc file to put it on the path, but the cluster uses the .bash_profile file, so copy that line into your .bash_profile file.
+Install the Linux version of Miniconda into your /home directory on the cluster, and use *conda config --add channels conda-forge; conda install nipype* to install Nipype. I installed all Nipype strong recommendations through *conda install* as well. Miniconda will add a line to your .bash_rc file to put it on the path, but the cluster uses the .bash_profile file, so copy the line from .bash_rc into your .bash_profile file.
 
-Install NiPy using easy_install-2.7 -d /home/user/miniconda nipy. Before installing Nipy, add the Miniconda directory to $PYTHONPATH.
+Install NiPy using *easy_install-2.7 -d /home/user/miniconda2 nipy*. Before installing Nipy, add the Miniconda directory (*/home/user/miniconda2/*) to $PYTHONPATH.
 
 Some dependencies for running Nipype scripts still weren't found when running nipype.tests().You may want to install pandas, paramiko, dipy, and mock packages through conda install.
 
-Finally, I added the /home/user/miniconda2/bin directory to the beginning of the $PATH variable, so that the default version of Python is that running in Miniconda, rather than the version on the cluster, is found when you run Python commands.
+Finally, I added the /home/user/miniconda2/bin directory to the beginning of the $PATH variable, so that the version of Python running in Miniconda, rather than the version on the cluster, is found when you run Python commands.
 
 ###Usage
 
-You may need to request more memory than the default allotment to run Nipype scripts (specifically, my experience is with the resting state preprocessing script, I requested 15 GBs and it ran). Look up how to do so on the Cluster wiki page.
+You may need to request more memory than the default allotment to run Nipype scripts. Use *qsub -l h_vmem=6.5G, s_vmem=6.0G*  in order to do so, more info can be found on the [cluster wiki page](https://cfn.upenn.edu/computing/wiki/doku.php).
 
 *These instructions were tested 2.25.17 by Ursula, but may not have all steps included, or some steps may be unnecessary.
 
-Using FreeSurfer on the Cluster:
-
-The default cluster version of Freesurfer is 5.3.0. Change the line below in your ~/.bash_profile from 5.3.0 to 6.0.0 in order to use version 6.0.
-
-export FREESURFER_HOME=$CFNAPPS/freesurfer/5.3.0
