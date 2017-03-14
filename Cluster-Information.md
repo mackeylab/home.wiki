@@ -72,7 +72,7 @@ Finally, I added the /home/user/miniconda2/bin directory to the beginning of the
 
 ###Usage
 
-You may need to request more memory than the default allotment to run Nipype scripts. Use *qsub -l h_vmem=6.5G, s_vmem=6.0G*  in order to do so, more info can be found on the [cluster wiki page](https://cfn.upenn.edu/computing/wiki/doku.php).
+You may need to request more memory than the default allotment to run Nipype scripts. Use *qsub -l h_vmem=6.5G, s_vmem=6.0G*  in order to do so, more info can be found on the [cluster wiki page](https://cfn.upenn.edu/computing/wiki/doku.php). I needed 6G's to run the Nipype preprocessing script.
 
 *These instructions were tested 2.25.17 by Ursula, but may not have all steps included, or some steps may be unnecessary.
 
