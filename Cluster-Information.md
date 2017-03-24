@@ -2,15 +2,15 @@ CFN Website Wiki:  https://cfn.upenn.edu/computing/wiki/doku.php
 
 Contact: Michael Stauffer admin@cfn.med.upenn.edu (Helpful with any questions you may have/help you may need)
 
-#Getting Started
-##Getting an account:
+# Getting Started
+## Getting an account:
 
 For an account, e-mail Michael with your name, cell phone number, and that you are trying to join the existing linux group for Allyson Mackey and use its shared data directory (Mackey_Lab). CC Allyson so she can approve your request.
 
 
 For a VPN Account, visit https://cfn.upenn.edu/computing/wiki/doku.php?id=accounts_and_vpn and look at the section "get a UPHS account with VPN access". Likely, you do not have a UPHS account yet, and you will have to e-mail Margaret (ryanm@mail.med.upenn.edu) with the following form filled out: CfN2014VPNinstructions
 
-##What you need to download:
+## What you need to download:
 
 -Pulse Secure: http://www.uphs.upenn.edu/network/ --> Penn VPN Preferred (MAC) if connecting from Penn issued computer (i.e. lab computer)
 
@@ -18,7 +18,7 @@ For a VPN Account, visit https://cfn.upenn.edu/computing/wiki/doku.php?id=accoun
 
 -x11 quartz (to open GUI applications like Freeview) : https://www.xquartz.org
 
-##Completing tutorials:
+## Completing tutorials:
 
 Using the CFN Cluster requires a small amount of knowledge using Linux. There are multiple tutorials on Linux, many of which are included on the CFN wiki website (which is at the top of the page).
 
@@ -32,8 +32,8 @@ Terminal is where you will type commands to get into the Cluster.
 
 Once you have a cluster account, and you have a VPN account, you can now log onto the cluster!
 
-#Using the Cluster
-##Steps to log on to cluster: 
+# Using the Cluster
+## Steps to log on to cluster: 
 
 Connect to the hospital VPN. To do this, there should be a new icon on your top right of your desktop (next to the time), It will have an 'S' on it. Click this, then hover over UPHS, then click connect. You type in your VPN account information here. Note that it may be different than your cluster information. Make sure you are connected.
 Log onto x2goclient. To do this, find the downloaded file and open the application.
@@ -46,7 +46,7 @@ You are now in the terminal and should see something like this!
 
 Hooray! From here, you can use the different applications, open Freesurfer, etc., look at different files and go onto the shared data directory for the lab.
 
-##Freesurfer tutorials, tips, & helpful tools:
+## Freesurfer tutorials, tips, & helpful tools:
 
 http://surfer.nmr.mgh.harvard.edu/fswiki/Tutorials
 
@@ -56,9 +56,9 @@ The default cluster version of Freesurfer is 5.3.0. Change the line below in you
 
      export FREESURFER_HOME=$CFNAPPS/freesurfer/6.0.0
 
-##Using Nipype on the Cluster:
+## Using Nipype on the Cluster:
 
-###Set Up
+### Set Up
 
 The cluster default installation of Python is 2.6.6. Modify your ~/.bash_profile $PYTHONPATH to point to /share/apps/python/2.7.9, and alias python to Python 2.7.9 with *alias python=/share/apps/python/Python-2.7.9* in the same file. Also add /share/apps/python/Python-2.7.9/bin to your $PATH variable. Other modifications to your bash_profile file may be necessary to get Python 2.7.9 running as the default version. You want *which python* to come up with the Python 2.7.9 *
 
@@ -70,7 +70,7 @@ Some dependencies for running Nipype scripts still weren't found when running ni
 
 Finally, I added the /home/user/miniconda2/bin directory to the beginning of the $PATH variable, so that the version of Python running in Miniconda, rather than the version on the cluster, is found when you run Python commands.
 
-###Usage
+### Usage
 
 You may need to request more memory than the default allotment to run Nipype scripts. Use *qsub -l h_vmem=6.5G, s_vmem=6.0G*  in order to do so, more info can be found on the [cluster wiki page](https://cfn.upenn.edu/computing/wiki/doku.php). I needed 6G's to run the Nipype preprocessing script.
 
