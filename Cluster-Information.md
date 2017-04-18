@@ -5,10 +5,10 @@ Contact: Michael Stauffer admin@cfn.med.upenn.edu (Helpful with any questions yo
 # Getting Started
 ## Getting an account:
 
-For an account, e-mail Michael with your name, cell phone number, and that you are trying to join the existing linux group for Allyson Mackey and use its shared data directory (Mackey_Lab). CC Allyson so she can approve your request.
+For an account, e-mail Michael with your name, cell phone number, and that you are trying to join the existing group for Allyson Mackey and use its shared data directory (Mackey_Lab). CC Allyson so she can approve your request.
 
 
-For a VPN Account, visit https://cfn.upenn.edu/computing/wiki/doku.php?id=accounts_and_vpn and look at the section "get a UPHS account with VPN access". Likely, you do not have a UPHS account yet, and you will have to e-mail Margaret (ryanm@mail.med.upenn.edu) with the following form filled out: CfN2014VPNinstructions
+For a VPN Account, visit https://cfn.upenn.edu/computing/wiki/doku.php?id=accounts_and_vpn and look at the section "get a UPHS account with VPN access". Likely, you do not have a UPHS account yet, and you will have to e-mail Margaret (ryanm@mail.med.upenn.edu) with the following form filled out: https://cfn.upenn.edu/CfN2014VPNinstructions.docx
 
 ## What you need to download:
 
@@ -36,12 +36,14 @@ Once you have a cluster account, and you have a VPN account, you can now log ont
 ## Steps to log on to cluster: 
 
 Connect to the hospital VPN. To do this, there should be a new icon on your top right of your desktop (next to the time), It will have an 'S' on it. Click this, then hover over UPHS, then click connect. You type in your VPN account information here. Note that it may be different than your cluster information. Make sure you are connected.
+
 Log onto x2goclient. To do this, find the downloaded file and open the application.
 https://cfn.upenn.edu/computing/wiki/doku.php?id=x2go_remote_desktop under "using the x2go client" will help with how to start a session and open a terminal within x2go.
+
 Once a terminal window is open, you can log onto chead with the command line "ssh-Y chead-local"
 You are now in the terminal and should see something like this!
 
-![Terminal Screenshot](https://web.sas.upenn.edu/mackey-lab/files/2016/08/Screen-Shot-2016-08-05-at-12.10.02-PM-1tncwo3.png)
+![](https://web.sas.upenn.edu/mackey-lab/files/2016/08/Screen-Shot-2016-08-05-at-12.10.02-PM-1tncwo3.png)
 
 
 Hooray! From here, you can use the different applications, open Freesurfer, etc., look at different files and go onto the shared data directory for the lab.
@@ -75,4 +77,3 @@ Finally, I added the /home/user/miniconda2/bin directory to the beginning of the
 You may need to request more memory than the default allotment to run Nipype scripts. Use *qsub -l h_vmem=6.5G, s_vmem=6.0G*  in order to do so, more info can be found on the [cluster wiki page](https://cfn.upenn.edu/computing/wiki/doku.php). I needed 6G's to run the Nipype preprocessing script.
 
 *These instructions were tested 2.25.17 by Ursula, but may not have all steps included, or some steps may be unnecessary.
-
