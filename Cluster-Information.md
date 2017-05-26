@@ -62,7 +62,8 @@ The default cluster version of Freesurfer is 5.3.0. Change the line below in you
 
 ### Set Up
 
-The cluster default installation of Python is 2.6.6. Modify your ~/.bash_profile $PYTHONPATH to point to /share/apps/python/2.7.9, and alias python to Python 2.7.9 with *alias python=/share/apps/python/Python-2.7.9* in the same file. Also add /share/apps/python/Python-2.7.9/bin to your $PATH variable. Other modifications to your bash_profile file may be necessary to get Python 2.7.9 running as the default version. You want *which python* to come up with the Python 2.7.9 *
+*Update 5.26.17*
+*The cluster default installation of Python has been updated to 2.7.9. Old instructions for modifying your path to include different Python versions has been moved to **Modifying Python Versions** below, and shouldn't currently be necessary. However, if you want to use a different version of Python than the default, you may find them useful.*
 
 Install the Linux version of Miniconda into your /home directory on the cluster, and use *conda config --add channels conda-forge; conda install nipype* to install Nipype. I installed all Nipype strong recommendations through *conda install* as well. Miniconda will add a line to your .bash_rc file to put it on the path, but the cluster uses the .bash_profile file, so copy the line from .bash_rc into your .bash_profile file.
 
@@ -76,4 +77,7 @@ Finally, I added the /home/user/miniconda2/bin directory to the beginning of the
 
 You may need to request more memory than the default allotment to run Nipype scripts. Use *qsub -l h_vmem=6.5G, s_vmem=6.0G*  in order to do so, more info can be found on the [cluster wiki page](https://cfn.upenn.edu/computing/wiki/doku.php). I needed 6G's to run the Nipype preprocessing script.
 
+##Modifying Python Version
+
+Modify your ~/.bash_profile $PYTHONPATH to point to /share/apps/python/2.7.9 (or whichever version you're interested in), and alias python to the correct version with *alias python=/share/apps/python/Python-2.7.9* in the same file. Also add /share/apps/python/Python-2.7.9/bin to your $PATH variable. Other modifications to your bash_profile file may be necessary to get Python 2.7.9 running as the default version. You want *which python* to come up with the Python 2.7.9 *
 *These instructions were tested 2.25.17 by Ursula, but may not have all steps included, or some steps may be unnecessary.
