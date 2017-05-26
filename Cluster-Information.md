@@ -77,7 +77,9 @@ Finally, I added the /home/user/miniconda2/bin directory to the beginning of the
 
 You may need to request more memory than the default allotment to run Nipype scripts. Use *qsub -l h_vmem=6.5G, s_vmem=6.0G*  in order to do so, more info can be found on the [cluster wiki page](https://cfn.upenn.edu/computing/wiki/doku.php). I needed 6G's to run the Nipype preprocessing script.
 
-##Modifying Python Version
+## Modifying Python Version
 
 Modify your ~/.bash_profile $PYTHONPATH to point to /share/apps/python/2.7.9 (or whichever version you're interested in), and alias python to the correct version with *alias python=/share/apps/python/Python-2.7.9* in the same file. Also add /share/apps/python/Python-2.7.9/bin to your $PATH variable. Other modifications to your bash_profile file may be necessary to get Python 2.7.9 running as the default version. You want *which python* to come up with the Python 2.7.9 *
+
+
 *These instructions were tested 2.25.17 by Ursula, but may not have all steps included, or some steps may be unnecessary.
