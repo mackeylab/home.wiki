@@ -37,9 +37,8 @@ Once you have a cluster account, and you have a VPN account, you can now log ont
 
 Connect to the hospital VPN through BIG-IP FIX. Click this, then hover over UPHS, then click connect. You type in your VPN account information here. Note that it may be different than your cluster information. Make sure you are connected.
 
-Open a terminal window. Once a terminal window is open, you can log onto chead with the command line "ssh -Y username@chead.uphs.edu". Enter your password.
+Open a terminal window. Once a terminal window is open, you can log onto chead with the command line `ssh -Y username@chead.uphs.edu`. Enter your password.
 You are now in the terminal and should see something like this!
-
 
 Hooray! From here, you can use the different applications, open Freesurfer, etc., look at different files and go onto the shared data directory for the lab.
 
