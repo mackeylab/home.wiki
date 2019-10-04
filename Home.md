@@ -1,4 +1,4 @@
-Welcome to the home wiki!
+Welcome to the home wiki for HPC use and analysis tips!
 
 We have info on [CfN setup](https://github.com/mackeylab/home/wiki/Cluster-Set-Up-Information), how to avoid typing in your password every time you log in ([SSH keys](https://github.com/mackeylab/home/wiki/SSH-keys-(i.e.-saving-your-fingers)), and some tricks for your `~/.bash_profile` [here](https://github.com/mackeylab/home/wiki/Useful-~-.bash_profile-tips-&-tricks).
 
