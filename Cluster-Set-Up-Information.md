@@ -1,4 +1,4 @@
-CFN Website Wiki:  https://cfn.upenn.edu/computing/wiki/doku.php
+CFN Website Wiki:  https://cfn.upenn.edu/computing/wiki/doku.php (**Check this for information first! Most things you need are here.**)
 
 Contact: Michael Stauffer admin@cfn.med.upenn.edu (Helpful with any questions you may have/help you may need)
 
