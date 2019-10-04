@@ -19,7 +19,7 @@ This creates a new ssh key.
 
 ```Generating public/private rsa key pair.```
 
-If you already have a local public/private keypair (for example, that you're using to authenticate to Github), you can use those, too. 
+If you already have a local public/private keypair (a `id_rsa` and `id_rsa.pub` in `~/.ssh/`, for example, that you're using to authenticate to Github), you can use those, too. 
 
 3. When you're prompted to "Enter a file in which to save the key," press Enter. This accepts the default file location.
 
@@ -36,18 +36,69 @@ Github has [good documentation](https://help.github.com/en/articles/generating-a
 
 ## Adding your key to the cluster
 
+1. Add the public key to `~/.ssh/authorized_keys` on the cluster. You can do this manually, or you can copy `id_rsa.pub` over to the cluster somewhere, and then `cat id_rsa.pub >> ~/.ssh/authorized_keys`. If you've already got an `id_rsa.pub` on the cluster to push/pull from Github, don't overwrite it!
 
-## Modifying your configuration file
+2. Modify your permissions on `authorized_keys` by running `chmod 640 ~/.ssh/authorized_keys`.
+
+## Modifying your local configuration file
+
+1. Create a file `~/.ssh/config` locally if it does not already exist, with `touch ~/.ssh/config`.
+
+2. Add an entry for the cluster to this file.
+```
+Host chead
+  User yourusername
+  IdentityFile ~/.ssh/id_rsa
+```
+
+3. If you're on Mac and you want your Keychain to automatically save passphrases, etc, add the following to the top of your configuration file:
+```
+Host *
+ AddKeysToAgent yes
+ UseKeychain yes
+ IdentityFile ~/.ssh/id_rsa
+```
+
+## Logging into the cluster
+
+**You're done!**
+
+Now, you should be able to log into the cluster by typing `ssh -Y username@chead` without inputting your password. I've aliased `chead` in my `~/.bash_profile` with the command below, so that literally all I have to type is `chead`. See Useful bash_profile tips & tricks for more of these.
+
+```
+chead( ) {
+ssh -Y utooley@chead.uphs.upenn.edu
+}
+```
 
 # Using SSH Keys with Github
 
 Instructions on how to use SSH keys to avoid typing your password each time you push to Github are [here](https://help.github.com/en/articles/connecting-to-github-with-ssh). 
 
-You'll want to skip generating a new key, and simply use your existing `id_rsa.pub` on your local computer in `~/.ssh/id_rsa.pub` to connect to github. You will need to add Github as a host in your `~/.ssh/config` file, with the text below. You may also need to reconfigure your repos to work with SSH keys, that is, pointing them to `git@github.com:your_repo_name` instead of `https://github.com/your_repo_name`.
+You'll want to skip generating a new key, and simply use your existing `id_rsa.pub` on your local computer in `~/.ssh/id_rsa.pub` to connect to Github, by putting it into your Github SSH keys as [here](https://help.github.com/en/articles/adding-a-new-ssh-key-to-your-github-account). You will need to add Github as a host in your `~/.ssh/config` file, with the text below. You may also need to reconfigure your repos to work with SSH keys, that is, pointing them to `git@github.com:your_repo_name` instead of `https://github.com/your_repo_name`.
 
 ```Host github.com
   User username@gmail.com
   Hostname ssh.github.com
   Port 443
+  IdentityFile ~/.ssh/id_rsa
+```
+
+## Example configuration file
+```
+Host *
+ AddKeysToAgent yes
+ UseKeychain yes
+ IdentityFile ~/.ssh/id_rsa
+Host github.com
+  User utooley@gmail.com
+  Hostname ssh.github.com
+  Port 443
+  IdentityFile ~/.ssh/id_rsa
+Host chead
+  User utooley
+  IdentityFile ~/.ssh/id_rsa
+Host cbica
+  User tooleyu
   IdentityFile ~/.ssh/id_rsa
 ```
