@@ -35,18 +35,20 @@ Once you have a cluster account, and you have a VPN account, you can now log ont
 # Using the Cluster
 ## Steps to log on to cluster: 
 
-Connect to the hospital VPN. To do this, there should be a new icon on your top right of your desktop (next to the time), It will have an 'S' on it. Click this, then hover over UPHS, then click connect. You type in your VPN account information here. Note that it may be different than your cluster information. Make sure you are connected.
+Connect to the hospital VPN through BIG-IP FIX. Click this, then hover over UPHS, then click connect. You type in your VPN account information here. Note that it may be different than your cluster information. Make sure you are connected.
+
+Open a terminal window. Once a terminal window is open, you can log onto chead with the command line "ssh -Y username@chead.uphs.edu". Enter your password.
+You are now in the terminal and should see something like this!
+
+
+Hooray! From here, you can use the different applications, open Freesurfer, etc., look at different files and go onto the shared data directory for the lab.
+
+## Using x2GoClient
 
 Log onto x2goclient. To do this, find the downloaded file and open the application.
 https://cfn.upenn.edu/computing/wiki/doku.php?id=x2go_remote_desktop under "using the x2go client" will help with how to start a session and open a terminal within x2go.
 
-Once a terminal window is open, you can log onto chead with the command line "ssh-Y chead-local"
-You are now in the terminal and should see something like this!
-
-![](https://web.sas.upenn.edu/mackey-lab/files/2016/08/Screen-Shot-2016-08-05-at-12.10.02-PM-1tncwo3.png)
-
-
-Hooray! From here, you can use the different applications, open Freesurfer, etc., look at different files and go onto the shared data directory for the lab.
+Once a terminal window is open, you can log onto chead with the command line "ssh -Y chead-local". This is much better for GUI-ed applications.
 
 ## Freesurfer tutorials, tips, & helpful tools:
 
