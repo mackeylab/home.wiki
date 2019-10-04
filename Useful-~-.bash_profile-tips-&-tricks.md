@@ -1,34 +1,25 @@
 
 *Things you can add to your `~/.bash_profile` (locally or on the cluster) to make your life easier 😄*
 
-Log in to the CfN cluster with one word
+Log in to the CfN cluster with one word 
 ```
-chead( ) {
-ssh -Y utooley@chead.uphs.upenn.edu
-}
-```
-Log in to Rico computer (at the scanner) with one word
-```
-rico( ) {
-ssh -Y firmmproc@10.150.146.50
-}
+alias chead="ssh -Y username@chead"
 ```
 Log in to CUBIC with one word
 ```
-cbica( ) {
-ssh -Y tooleyu@cbica-cluster.uphs.upenn.edu
-}
+alias cbica="ssh cbica" #if you set up SSH keys, or
+alias cbica="ssh -Y username@cbica-cluster.uphs.upenn.edu" 
+```
+*(If you set up SSH keys, this is easier than using an alias).*
+
+Log in to Rico computer (at the scanner) with one word
+```
+rico="ssh -Y firmmproc@10.150.146.50"
 ```
 Open Matlab from the Terminal
 ```
 matlab(){
   open /Applications//MATLAB_R2018a.app
-}
-```
-Open Atom (a text editor) with one word
-```
-atom(){
-  open /Applications//Atom.app/
 }
 ```
 Use Git newer version on the cluster
@@ -41,15 +32,15 @@ See a graph of git history with `gitgraph`
 #use the fancy git log graph
 alias gitgraph="git log --graph --oneline --decorate --all"
 ```
-Add some useful paths so you can navigate to them with `cd $MACKEY_HOME`
+Add some useful paths so you can navigate to them with `cd $MY_PROJ`
 ```
-MACKEY_HOME=/data/picsl/mackey_group/
-URSULA_PROJ=/data/jux/mackey_group/Ursula/projects/in_progress
+BASSETT_HOME=/data/jag/bassett_lab/
+MY_PROJ=/data/jag/bassett_lab/my_dir/projects/in_progress
 ```
 Add your specific Miniconda path if it's not working straight out the box
 ```
-PATH=$PATH:/data/jux/mackey_group/Ursula/miniconda3
-PATH=/data/jux/mackey_group/Ursula/miniconda3/bin:$PATH
+PATH=$PATH:/data/jag/bassett_lab/me/miniconda3
+PATH=/data/jag/bassett_lab/me/miniconda3/bin:$PATH
 ```
 Open FSLeyes with one word
 ```
