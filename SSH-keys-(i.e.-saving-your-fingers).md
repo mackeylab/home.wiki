@@ -8,6 +8,8 @@ Functionally SSH keys resemble passwords. They grant access and control who can 
 
 It consists of a public & private keypair, where the private key is typically named something like `id_rsa` and the public key is `id_rsa.pub`. The private key stays on the system you're logging in *from* (your local computer, in this case), and the public key goes somewhere on the system you logging in *to* (the CfN cluster, in this case). SSH protocol matches them up and authenticates them. The gory details are below in the **Setting it up** section below.
 
+Think of the private key like a password. If anyone gets access to your private key and the password you encrypted it with, they can potentially log onto any system you have access to.
+
 # Setting it up
 
 ## Generate a key
@@ -15,7 +17,7 @@ It consists of a public & private keypair, where the private key is typically na
 
 2. Generate a new SSH key locally with `ssh-keygen -t rsa -b 4096`
 
-This creates a new ssh key.
+This creates a new ssh key. (Using the RSA algorithm and a 4096-bit key, for those interested)
 
 ```Generating public/private rsa key pair.```
 
@@ -47,9 +49,12 @@ Github has [good documentation](https://help.github.com/en/articles/generating-a
 2. Add an entry for the cluster to this file.
 ```
 Host chead
-  User yourusername
+  User username
   IdentityFile ~/.ssh/id_rsa
+  ForwardX11Trusted yes
 ```
+
+The ` ForwardX11Trusted` is the equivalent of the `-Y` flag when using `ssh`.
 
 3. If you're on Mac and you want your Keychain to automatically save passphrases, etc, add the following to the top of your configuration file:
 ```
@@ -63,12 +68,10 @@ Host *
 
 **You're done!**
 
-Now, you should be able to log into the cluster by typing `ssh -Y username@chead` without inputting your password. I've aliased `chead` in my `~/.bash_profile` with the command below, so that literally all I have to type is `chead`. See Useful bash_profile tips & tricks for more of these.
+Now, you should be able to log into the cluster by typing `ssh chead` without inputting your password. I've aliased `chead` in my `~/.bash_profile` with the command below, so that literally all I have to type is `chead`. See [Useful bash_profile tips & tricks](https://github.com/BassettLab/github-tutorial/wiki/Useful-~-.bash_profile-tips-&-tricks) for more of these.
 
 ```
-chead( ) {
-ssh -Y utooley@chead.uphs.upenn.edu
-}
+alias chead="ssh chead"
 ```
 
 # Using SSH Keys with Github
@@ -86,19 +89,25 @@ You'll want to skip generating a new key, and simply use your existing `id_rsa.p
 
 ## Example configuration file
 ```
+AddKeysToAgent yes
+UseKeychain yes
+
 Host *
- AddKeysToAgent yes
- UseKeychain yes
  IdentityFile ~/.ssh/id_rsa
+
 Host github.com
   User utooley@gmail.com
   Hostname ssh.github.com
   Port 443
   IdentityFile ~/.ssh/id_rsa
+
 Host chead
   User utooley
   IdentityFile ~/.ssh/id_rsa
+  ForwardX11Trusted yes
+
 Host cbica
   User tooleyu
+  Hostname cbica-cluster.uphs.upenn.edu
   IdentityFile ~/.ssh/id_rsa
 ```
