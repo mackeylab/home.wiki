@@ -40,6 +40,8 @@ Connect to the hospital VPN through BIG-IP FIX. Click this, then hover over UPHS
 Open a terminal window. Once a terminal window is open, you can log onto chead with the command line `ssh -Y username@chead.uphs.edu`. Enter your password.
 You are now in the terminal and should see something like this!
 
+![](https://github.com/mackeylab/home/blob/master/Screen%20Shot%202019-10-04%20at%2010.37.18%20AM.png)
+
 Hooray! From here, you can use the different applications, open Freesurfer, etc., look at different files and go onto the shared data directory for the lab.
 
 ## Using x2GoClient
@@ -47,7 +49,9 @@ Hooray! From here, you can use the different applications, open Freesurfer, etc.
 Log onto x2goclient. To do this, find the downloaded file and open the application.
 https://cfn.upenn.edu/computing/wiki/doku.php?id=x2go_remote_desktop under "using the x2go client" will help with how to start a session and open a terminal within x2go.
 
-Once a terminal window is open, you can log onto chead with the command line "ssh -Y chead-local". This is much better for GUI-ed applications.
+Once a terminal window is open, you can log onto chead with the command line `ssh -Y chead-local`. This is much better for GUI-ed applications.
+
+![](https://github.com/mackeylab/home/blob/master/Screen%20Shot%202019-10-04%20at%2010.39.54%20AM.png)
 
 ## Freesurfer tutorials, tips, & helpful tools:
 
