@@ -40,7 +40,9 @@ Github has [good documentation](https://help.github.com/en/articles/generating-a
 
 1. Add the public key to the `~/.ssh/authorized_keys` file on the cluster. You can do this manually, or you can copy `id_rsa.pub` over to the cluster somewhere, and then `cat id_rsa.pub >> ~/.ssh/authorized_keys`. If you've already got an `id_rsa.pub` on the cluster to push/pull from Github, don't overwrite it!
 
-2. Modify your permissions on `authorized_keys` by running `chmod 640 ~/.ssh/authorized_keys`.
+2. Permissions for SSH keys are finicky. Modify your permissions on `authorized_keys` by running `chmod 640 ~/.ssh/authorized_keys`.
+
+3. Modify your permissions on the `~/.ssh` folder by running `chmod 700 ~/.ssh`.
 
 ## Modifying your local configuration file
 
@@ -56,11 +58,14 @@ Host chead
 
 The ` ForwardX11Trusted` is the equivalent of the `-Y` flag when using `ssh`.
 
+3. Make sure your *local* permissions are correct. Modify the `~/.ssh` directory to have 775 permission with `chmod 775 ~/.ssh`, and files within with `chmod 600 ~/.ssh/*`.
+
 3. If you're on Mac and you want your Keychain to automatically save passphrases, etc, add the following to the top of your configuration file:
 ```
+AddKeysToAgent yes
+UseKeychain yes
+
 Host *
- AddKeysToAgent yes
- UseKeychain yes
  IdentityFile ~/.ssh/id_rsa
 ```
 
