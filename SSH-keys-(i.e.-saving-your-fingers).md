@@ -27,7 +27,7 @@ If you already have a local public/private keypair (a `id_rsa` and `id_rsa.pub` 
 
 `Enter a file in which to save the key (/Users/you/.ssh/id_rsa): [Press enter]`
 
-4. At the prompt, hit Enter.
+4. At the prompt, hit Enter again for no passphase.
 
 ```
 Enter passphrase (empty for no passphrase): [Type a passphrase]
@@ -60,7 +60,7 @@ The ` ForwardX11Trusted` is the equivalent of the `-Y` flag when using `ssh`.
 
 3. Make sure your *local* permissions are correct. Modify the `~/.ssh` directory to have 775 permission with `chmod 775 ~/.ssh`, and files within with `chmod 600 ~/.ssh/*`.
 
-3. If you're on Mac and you want your Keychain to automatically save passphrases, etc, add the following to the top of your configuration file:
+4. If you're on Mac and you want your Keychain to automatically save passphrases, etc, add the following to the top of your configuration file:
 ```
 AddKeysToAgent yes
 UseKeychain yes
