@@ -38,13 +38,13 @@ Github has [good documentation](https://help.github.com/en/articles/generating-a
 
 ## Adding your key to the cluster
 
-1. Add the public key to `~/.ssh/authorized_keys` on the cluster. You can do this manually, or you can copy `id_rsa.pub` over to the cluster somewhere, and then `cat id_rsa.pub >> ~/.ssh/authorized_keys`. If you've already got an `id_rsa.pub` on the cluster to push/pull from Github, don't overwrite it!
+1. Add the public key to the `~/.ssh/authorized_keys` file on the cluster. You can do this manually, or you can copy `id_rsa.pub` over to the cluster somewhere, and then `cat id_rsa.pub >> ~/.ssh/authorized_keys`. If you've already got an `id_rsa.pub` on the cluster to push/pull from Github, don't overwrite it!
 
 2. Modify your permissions on `authorized_keys` by running `chmod 640 ~/.ssh/authorized_keys`.
 
 ## Modifying your local configuration file
 
-1. Create a file `~/.ssh/config` locally if it does not already exist, with `touch ~/.ssh/config`.
+1. Create a file `~/.ssh/config` *locally* if it does not already exist, with `touch ~/.ssh/config`.
 
 2. Add an entry for the cluster to this file.
 ```
