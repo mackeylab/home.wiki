@@ -58,7 +58,7 @@ Host chead
 
 The ` ForwardX11Trusted` is the equivalent of the `-Y` flag when using `ssh`.
 
-3. Make sure your *local* permissions are correct. Modify the `~/.ssh` directory to have 775 permission with `chmod 700 ~/.ssh`, and files within with `chmod 600 ~/.ssh/*`.
+3. Make sure your *local* permissions are correct. Modify the `~/.ssh` directory to have 770 permission with `chmod 700 ~/.ssh`, and files within with `chmod 600 ~/.ssh/*`.
 
 4. If you're on Mac and you want your Keychain to automatically save passphrases, etc, add the following to the top of your configuration file:
 ```
