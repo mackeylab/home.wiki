@@ -54,11 +54,8 @@ alias fsleyes='/share/apps/fsleyes/5.0.10/fsleyes'
 ```
 Using Singularity on the cluster
 ```
-## fmriprep and singularity and docker
+## fmriprep and singularity
 SINGULARITY_PATH=/share/apps/singularity/2.5.1/bin
-DOCKER_PATH=/share/apps/docker/1.5-5
-#PATH=${FMRIPREP_PATH}:${PATH}
-PATH=${FMRIPREP_DOCKER_PATH}:${PATH}
 PATH=${SINGULARITY_PATH}:${PATH}
 
 ## Singularity build environment
