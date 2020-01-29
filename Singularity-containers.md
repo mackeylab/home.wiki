@@ -1,0 +1,41 @@
+Singularity containers are basically packaged-up pieces of software that are portable and reproducible.
+
+This allows you to run an analysis or pre-processing pipeline the same way anywhere, without worrying about software installations, `$PATH` changes, or environment issues! Hence the term *container*. [Singularity documentation](https://sylabs.io/guides/3.5/user-guide/introduction.html) has quite a long exposé on why containers are the best thing since sliced bread, but suffice it to say that I think they are the way of the future for neuroimaging preprocessing pipelines. HCP did it, ABCD is doing it, everyone's doing it.
+
+# Getting a container
+First, you have to get a container. You can get a container from Docker Hub (Singularity containers are similar to Docker containers, if you've heard of those), with the command below.
+
+```
+singularity build <name-of-container-and-version>.simg docker://<dockerhub-location>:<version>
+```
+
+Here's an example, pulling the `heudiconv` container:
+```
+singularity build /my-location/mackey_group/tools/singularity/heudiconv-0.5.4.simg docker://nipy/heudiconv:0.5.4
+```
+
+# Using a container 
+
+When you use a container, you need to **bind**, or connect, the folders on your local filesystem (or the cluster filesystem) to the container. This allows processes that are run inside the container to access the data/folders that you want to run those processes on. 
+
+The location you're binding to *inside* the container is called the **bind path** or the **mount point**, or something like this. You bind locations with the `-B` flag, using `-B <local-folder>:<container-folder>`. Usually the `/mnt` and `/scratch` bind paths already exist inside the container, and `$HOME` is bound by default. For more on this, see their [docs](https://sylabs.io/guides/3.0/user-guide/bind_paths_and_mounts.html).
+
+To run a container, use this command. You can usually run a container with no arguments for help, or using `singularity shell` (see below).
+
+```
+singularity run --cleanenv -B <local-folder>:<container-folder> <my-container>.simg <more-arguments-to-pass-along-to-the-container>
+```
+Here's an example command for running the BIDS-validator container on a folder called `bids_release2_site14site20`, which exists at `/data/jux/mackey_group/public_data/ABCD/bids_release2_site14site20/`. Notice I bound the folder above `bids_release2_site14site20` to `/mnt` in the container.
+```
+singularity run --cleanenv -B /data/jux/mackey_group/public_data/ABCD:/mnt /data/picsl/mackey_group/tools/singularity/bids-validator-v1.4.0.simg /mnt/bids_release2_site14site20/
+```
+
+# Troubleshooting
+
+For really large containers, you may need to build them using a `qlogin` session with more memory, if building them throws an error.
+
+You will find that your home directory might fill up with temporary files from building containers. After a container is built and ready, you can delete those. You can also try setting `SINGULARITY_CACHEDIR` to put them somewhere else, as outlined [here](https://github.com/mackeylab/home/wiki/Useful-~-.bash_profile-tips-&-tricks).
+
+You can use `singularity shell -B <local-folder>:<container-bind-point> <my-container>.simg` to just open up a shell inside the container and look around. This can be useful in troubleshooting the command you're trying to run or your binding of folders outside the container to inside the container.
+
+[Singularity documentation](https://sylabs.io/guides/3.5/user-guide/introduction.html) are also quite extensive, if you run into trouble with these instructions, search their site. [fMRIprep docs](https://fmriprep.readthedocs.io/en/stable/singularity.html#run-singularity) also have lots of tips on troubleshooting Singularity containers on computing clusters (some of which I contributed!). 
