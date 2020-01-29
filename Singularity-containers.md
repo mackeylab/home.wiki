@@ -2,7 +2,7 @@ Singularity containers are basically packaged-up pieces of software that are por
 
 This allows you to run an analysis or pre-processing pipeline the same way anywhere, without worrying about software installations, `$PATH` changes, or environment issues! Hence the term *container*. [Singularity documentation](https://sylabs.io/guides/3.5/user-guide/introduction.html) has quite a long exposé on why containers are the best thing since sliced bread, but suffice it to say that I think they are the way of the future for reproducible analyses. 
 
-On high-performance computing clusters, Singularity is used to work with containers. First make sure you have it in your path, so that when you call `singularity`, you get something other than `command not found`.
+On high-performance computing clusters, Singularity is used to work with containers. First make sure you have it in your `$PATH`, so that when you call `singularity`, you get something other than `command not found`.
 ```
 SINGULARITY_PATH=/share/apps/singularity/2.5.1/bin
 PATH=${SINGULARITY_PATH}:${PATH}
