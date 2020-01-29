@@ -1,6 +1,12 @@
 Singularity containers are basically packaged-up pieces of software that are portable and reproducible.
 
-This allows you to run an analysis or pre-processing pipeline the same way anywhere, without worrying about software installations, `$PATH` changes, or environment issues! Hence the term *container*. [Singularity documentation](https://sylabs.io/guides/3.5/user-guide/introduction.html) has quite a long exposé on why containers are the best thing since sliced bread, but suffice it to say that I think they are the way of the future for neuroimaging preprocessing pipelines. HCP did it, ABCD is doing it, everyone's doing it.
+This allows you to run an analysis or pre-processing pipeline the same way anywhere, without worrying about software installations, `$PATH` changes, or environment issues! Hence the term *container*. [Singularity documentation](https://sylabs.io/guides/3.5/user-guide/introduction.html) has quite a long exposé on why containers are the best thing since sliced bread, but suffice it to say that I think they are the way of the future for reproducible analyses. 
+
+On high-performance computing clusters, Singularity is used to work with containers. First make sure you have it in your path, so that when you call `singularity`, you get something other than `command not found`.
+```
+SINGULARITY_PATH=/share/apps/singularity/2.5.1/bin
+PATH=${SINGULARITY_PATH}:${PATH}
+```
 
 # Getting a container
 First, you have to get a container. You can get a container from [Docker Hub](https://hub.docker.com/) (Singularity containers are similar to Docker containers, if you've heard of those), with the command below.
@@ -41,4 +47,4 @@ You will find that your home directory might fill up with temporary files from b
 You can use `singularity shell -B <local-folder>:<container-bind-point> <my-container>.simg` to just open up a shell inside the container and look around. This can be useful in troubleshooting the command you're trying to run or your binding of folders outside the container to inside the container.
 
 [Singularity documentation](https://sylabs.io/guides/3.5/user-guide/introduction.html) are also quite extensive, if you run into trouble with these instructions, search their site. 
-[fMRIprep docs](https://fmriprep.readthedocs.io/en/stable/singularity.html#run-singularity) also have lots of tips on troubleshooting Singularity containers on computing clusters (some of which I contributed!). 
+[fMRIprep docs](https://fmriprep.readthedocs.io/en/stable/singularity.html#run-singularity) also have lots of tips on troubleshooting Singularity containers on computing clusters. 
