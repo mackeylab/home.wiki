@@ -8,6 +8,8 @@ SINGULARITY_PATH=/share/apps/singularity/2.5.1/bin
 PATH=${SINGULARITY_PATH}:${PATH}
 ```
 
+*Note*: After Singularity version 3.0 (on the CUBIC cluster, for example), the `.simg` extension for containers was replaced with `.sif`. Call your container as `<my-container>.sif` instead of `<my-container>.simg`.
+
 # Getting a container
 First, you have to get a container. You can get a container from [Docker Hub](https://hub.docker.com/) (Singularity containers are similar to Docker containers, if you've heard of those), with the command below.
 
