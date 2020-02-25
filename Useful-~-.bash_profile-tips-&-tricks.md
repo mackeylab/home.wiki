@@ -1,5 +1,5 @@
 
-*Things you can add to your `~/.bash_profile` (locally or on the cluster) to make your life easier 😄*
+*Things you can add to your `~/.bash_profile` (locally or `~/.bashrc` on the CUBIC cluster) to make your life easier 😄*
 
 Log in to the CfN cluster with one word 
 ```
