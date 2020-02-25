@@ -20,6 +20,11 @@ Log in to Rico computer (at the scanner) with one word
 ```
 rico="ssh -Y firmmproc@10.150.146.50"
 ```
+On CUBIC, make output of `ls` display in color
+```
+#add to .bashrc
+alias ls="ls -CF --color=auto"
+```
 Open Matlab from the Terminal
 ```
 matlab(){
