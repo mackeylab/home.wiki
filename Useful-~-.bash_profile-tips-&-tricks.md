@@ -14,7 +14,7 @@ alias cbica="ssh -Y username@cbica-cluster.uphs.upenn.edu"
 
 Mount the CfN cluster locally by aliasing the command
 ```
-alias local_mount="sshfs -p 22 username@chead.uphs.upenn.edu:/data/ ~/Desktop/cluster -oauto_cache,reconnect,defer_permissions,noappledouble,negative_vncache,volname=username"
+alias local_mount="sshfs -p 22 username@chead.uphs.upenn.edu:/data/ ~/Desktop/cluster -o auto_cache,reconnect,defer_permissions,noappledouble,negative_vncache,volname=username"
 ```
 Log in to Rico computer (at the scanner) with one word
 ```
