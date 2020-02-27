@@ -25,10 +25,6 @@ On CUBIC, make output of `ls` display in color
 #add to .bashrc
 alias ls="ls -CF --color=auto"
 ```
-Why does Ctrl-A and Ctrl-E not work to take me to the end of the lines anymore??
-```
-set -o emacs #add to .bashrc
-```
 Open Matlab from the Terminal
 ```
 matlab(){
