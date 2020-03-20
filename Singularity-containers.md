@@ -44,7 +44,7 @@ This runs the `bids-validator-v1.4.0.simg` container on a folder called `bids_re
 
 For really large containers, you may need to build them using a `qlogin` session with more memory, if building them throws an error.
 
-You will find that your home directory might fill up with temporary files from building containers. After a container is built and ready, you can delete those. You can also try setting `SINGULARITY_CACHEDIR` to put them somewhere else, as outlined [here](https://github.com/mackeylab/home/wiki/Useful-~-.bash_profile-tips-&-tricks).
+You will find that your home directory might fill up with temporary files from building containers. After a container is built and ready, you can delete those. You can also try setting `SINGULARITY_CACHEDIR` to put them somewhere else, as outlined [here](https://github.com/mackeylab/home/wiki/Useful-.bash_profile-and-.bashrc-tips-&-tricks).
 
 You can use `singularity shell -B <local-folder>:<container-bind-point> <my-container>.simg` to just open up a shell inside the container and look around. This can be useful in troubleshooting the command you're trying to run or your binding of folders outside the container to inside the container.
 
