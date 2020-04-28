@@ -62,9 +62,9 @@ This allows you to use any applications (such as FSLeyes, Mango, other image vie
 
 ## Syncing data from CfN to CUBIC
 
-You can use `rsync` to sync large amounts of data into the `dropbox` in your project directory. Rsync will eventually time out, so you will need to either use `qlogin` and enter your password or [set up SSH keys](https://github.com/mackeylab/home/wiki/SSH-keys-(i.e.-saving-your-fingers)) between CfN and CUBIC and `qsub` your `rsync` job. 
+You can use `rsync` to sync large amounts of data into the `dropbox` in your project directory. `rsync` will eventually time out, so you will need to either use `qlogin` and enter your password or [set up SSH keys](https://github.com/mackeylab/home/wiki/SSH-keys-(i.e.-saving-your-fingers)) between CfN and CUBIC and `qsub` your `rsync` job. 
 
-I recommend using the flags below.
+I recommend using the flags below when using `rsync`.
 
 ```
 rsync -prltD --chmod=Dug+rwx,Dg+s,Fug+rw,o-rwx /data/jux/mackey_group/yourdata username@cbica-cluster.uphs.upenn.edu:/cbica/projects/projectname/folder
