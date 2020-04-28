@@ -12,7 +12,7 @@ CBICA Request Tracker (**must be on VPN, get help and ask questions after checki
 
 For a CBICA account, e-mail Dylan Tisdall with your name and that you are trying to join the existing group for Allyson Mackey and use its shared data directory (xxxx TBD). CC Allyson so she can approve your request.
 
-For a VPN Account, visit https://cfn.upenn.edu/computing/wiki/doku.php?id=accounts_and_vpn and look at the section "get a UPHS account with VPN access". Likely, you do not have a UPHS account yet, and you will have to e-mail Margaret (ryanm@mail.med.upenn.edu) with the following form filled out: https://cfn.upenn.edu/CfN2014VPNinstructions.docx
+For a VPN Account, visit https://sbia-wiki.uphs.upenn.edu/wiki/index.php/Remote_Access#Requesting_a_VPN_Account. Likely, you do not have a UPHS account yet, and you will have to e-mail Margaret (ryanm@mail.med.upenn.edu) with the following form filled out: https://cfn.upenn.edu/CfN2014VPNinstructions.docx
 
 You may also need a project directory to do your analyses in. See here for how groups and permissions on CUBIC work: https://sbia-wiki.uphs.upenn.edu/wiki/index.php/Research_Projects#Use_of_Group_Membership
 
@@ -20,7 +20,7 @@ You may also need a project directory to do your analyses in. See here for how g
 
 -Duo Authenticate: 
 
--The VPN client (*find if this link is correct*): http://www.uphs.upenn.edu/network/ --> Penn VPN Preferred (MAC) if connecting from Penn issued computer (i.e. lab computer)
+-The VPN client (BIG-IP Edge client): https://sbia-wiki.uphs.upenn.edu/wiki/index.php/Remote_Access --> Penn VPN Preferred (MAC) 
 
 -cx2go: https://cfn.upenn.edu/computing/wiki/doku.php?id=x2go_remote_desktop
 
