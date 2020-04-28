@@ -28,7 +28,7 @@ You may also need a project directory to do your analyses in. See here for how g
 
 ## Completing tutorials:
 
-Using the CBICA luster requires a small amount of knowledge using Linux. There are multiple tutorials on Linux.
+Using the CBICA cluster requires a small amount of knowledge using Linux. There are multiple tutorials on Linux.
 
 http://linuxsurvival.com gives a good tutorial on the basics of Linux and its commands.
 
@@ -57,6 +57,16 @@ Hooray! From here, I'd recommend reading the PennLINC documentation on CUBIC usa
 ## Mounting the cluster locally
 
 This allows you to use any applications (such as FSLeyes, Mango, other image viewers, Firefox, etc.) locally instead of on the very-laggy VPN connection. See instructions [here](https://pennbbl.github.io/docs/cubic#mounting-cubic-on-your-local-machine).
+
+## Syncing data from CfN to CUBIC
+
+You can use `rsync` to sync large amounts of data into the `dropbox` in your project directory. Rsync will eventually time out, so you will need to either use `qlogin` and enter your password or set up SSH keys between CfN and CUBIC and `qsub` your `rsync` job. 
+
+I recommend using the flags below.
+
+```
+rsync -prltD --chmod=Dug+rwx,Dg+s,Fug+rw,o-rwx /data/jux/mackey_group/yourdata username@cbica-cluster.uphs.upenn.edu:/cbica/projects/projectname/folder
+```
 
 ## Using x2GoClient (NOT SURE I'D RECOMMEND, TBD)
 
