@@ -43,14 +43,20 @@ Once you have a cluster account, and you have a VPN account, you can now log ont
 
 Connect to the hospital VPN through BIG-IP FIX. Click this, then hover over UPHS, then click connect. You type in your UPHS VPN account information here. Use Duo Authenticate to confirm you're you. Make sure you are connected.
 
-Open a terminal window. Once a terminal window is open, you can log onto CUBIC with the command line `ssh -Y username@cbica-cluster.uphs.upenn.edu`. Enter your password.
+Open a terminal window. Once a terminal window is open, you can log onto CUBIC with the command line `ssh -Y username@cbica-cluster.uphs.upenn.edu`. Enter your password. 
 You are now in the terminal and should see something like this!
 
 ![](https://github.com/mackeylab/home/blob/master/Screen%20Shot%202020-04-28%20at%201.03.44%20PM.png)
 
-Hooray! From here, I'd recommend reading the PennLINC documentation on CUBIC usage available here: https://pennbbl.github.io/docs/cubic
+If you want to avoid having to enter your password each time, see documentation on SSH keys [here](https://github.com/mackeylab/home/wiki/SSH-keys-(i.e.-saving-your-fingers)). 
 
-## Using x2GoClient
+Hooray! From here, I'd recommend reading the PennLINC documentation on CUBIC usage available [here](https://pennbbl.github.io/docs/cubic).
+
+## Mounting the cluster locally
+
+This allows you to use any applications (such as FSLeyes, Mango, other image viewers, Firefox, etc.) locally instead of on the very-laggy VPN connection. See instructions [here](https://pennbbl.github.io/docs/cubic#mounting-cubic-on-your-local-machine).
+
+## Using x2GoClient (NOT SURE I'D RECOMMEND, TBD)
 
 Log onto x2goclient. To do this, find the downloaded file and open the application.
 https://cfn.upenn.edu/computing/wiki/doku.php?id=x2go_remote_desktop under "using the x2go client" will help with how to start a session and open a terminal within x2go.
@@ -64,7 +70,3 @@ Once a terminal window is open, you can log onto chead with the command line `ss
 http://surfer.nmr.mgh.harvard.edu/fswiki/Tutorials
 
 http://vitallongevity.utdallas.edu/cnl/wp-content/uploads/2015/10/FREESURFER_GUIDE_CNL_2015Oct.pdf
-
-The default cluster version of Freesurfer is 5.3.0. Change the line below in your ~/.bash_profile from 5.3.0 to 6.0.0 in order to use version 6.0.
-
-     export FREESURFER_HOME=$CFNAPPS/freesurfer/6.0.0
