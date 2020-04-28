@@ -1,12 +1,21 @@
-CFN Website Wiki:  https://cfn.upenn.edu/computing/wiki/doku.php (**Check this for information first! Most things you need are here.**)
+# CUBIC
 
-Contact: Michael Stauffer admin@cfn.med.upenn.edu (Helpful with any questions you may have/help you may need)
+CBICA/CUBIC official documentation: https://sbia-wiki.uphs.upenn.edu/wiki/index.php/Main_Page (**Check this for information first! You must be logged in to the UPHS VPN to access this site, and you may get a warning about the certificate having expired. Most things you need are here, though the organization of the information is bad.**)
+
+Penn LINC documentation on CUBIC: https://pennbbl.github.io/docs/cubic
 
 # Getting Started
 ## Getting an account:
 
-For an account, e-mail Michael with your name, cell phone number, and that you are trying to join the existing group for Allyson Mackey and use its shared data directory (Mackey_Lab). CC Allyson so she can approve your request.
+For a CBICA account, e-mail Dylan Tisdall with your name and that you are trying to join the existing group for Allyson Mackey and use its shared data directory (xxxx TBD). CC Allyson so she can approve your request.
 
+For a VPN Account, visit https://cfn.upenn.edu/computing/wiki/doku.php?id=accounts_and_vpn and look at the section "get a UPHS account with VPN access". Likely, you do not have a UPHS account yet, and you will have to e-mail Margaret (ryanm@mail.med.upenn.edu) with the following form filled out: https://cfn.upenn.edu/CfN2014VPNinstructions.docx
+
+You may also need a project directory to do your analyses in. See here for how groups and permissions on CUBIC work: https://sbia-wiki.uphs.upenn.edu/wiki/index.php/Research_Projects#Use_of_Group_Membership
+
+# ARCHIVE CFN
+# Getting Started
+## Getting an account:
 
 For a VPN Account, visit https://cfn.upenn.edu/computing/wiki/doku.php?id=accounts_and_vpn and look at the section "get a UPHS account with VPN access". Likely, you do not have a UPHS account yet, and you will have to e-mail Margaret (ryanm@mail.med.upenn.edu) with the following form filled out: https://cfn.upenn.edu/CfN2014VPNinstructions.docx
 
