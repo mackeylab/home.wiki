@@ -18,7 +18,7 @@ You may also need a project directory to do your analyses in. See here for how g
 
 ## What you need to download:
 
--Duo Authenticate: 
+-Duo Authenticate (you should already have this for Penn generally): http://www.uphs.upenn.edu/network/
 
 -The VPN client (BIG-IP Edge client): https://sbia-wiki.uphs.upenn.edu/wiki/index.php/Remote_Access --> Penn VPN Preferred (MAC) 
 
