@@ -1,9 +1,11 @@
 # CUBIC/CBICA
 
 CBICA/CUBIC official documentation: https://sbia-wiki.uphs.upenn.edu/wiki/index.php/Main_Page  
-(**Check this for information first! Note that you must be logged in to the UPHS VPN to access this site, and you may get a warning about the certificate having expired. Most things you need are here, though the organization  is not great.**)
+(**Check this for information first! Note that you must be logged in to the UPHS VPN to access this site. Most things you need are here, though the organization  is not great.**)
 
 Penn LINC documentation on CUBIC: https://pennbbl.github.io/docs/cubic
+
+CBICA Request Tracker (**must be on VPN, get help and ask questions after checking docs, ignore the certificate warning**):https://cbica-portal.uphs.upenn.edu/rt/
 
 # Getting Started
 ## Getting an account:
