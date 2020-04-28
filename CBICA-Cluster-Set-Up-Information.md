@@ -26,6 +26,8 @@ You may also need a project directory to do your analyses in. See here for how g
 
 -x11 quartz (to open GUI applications like Freeview) : https://www.xquartz.org
 
+-Fetch (an application I like for file transfer): https://fetchsoftworks.com/
+
 ## Completing tutorials:
 
 Using the CBICA cluster requires a small amount of knowledge using Linux. There are multiple tutorials on Linux.
@@ -60,7 +62,7 @@ This allows you to use any applications (such as FSLeyes, Mango, other image vie
 
 ## Syncing data from CfN to CUBIC
 
-You can use `rsync` to sync large amounts of data into the `dropbox` in your project directory. Rsync will eventually time out, so you will need to either use `qlogin` and enter your password or set up SSH keys between CfN and CUBIC and `qsub` your `rsync` job. 
+You can use `rsync` to sync large amounts of data into the `dropbox` in your project directory. Rsync will eventually time out, so you will need to either use `qlogin` and enter your password or [set up SSH keys](https://github.com/mackeylab/home/wiki/SSH-keys-(i.e.-saving-your-fingers)) between CfN and CUBIC and `qsub` your `rsync` job. 
 
 I recommend using the flags below.
 
