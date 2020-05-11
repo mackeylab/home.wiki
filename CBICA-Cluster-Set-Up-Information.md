@@ -26,7 +26,7 @@ You may also need a project directory to do your analyses in. See here for how g
 
 -x11 quartz (to open GUI applications like Freeview) : https://www.xquartz.org
 
--Fetch (an application I like for file transfer): https://fetchsoftworks.com/
+-Fetch (an application I like for secure file transfer): https://www.isc.upenn.edu/how-to/fetch
 
 ## Completing tutorials:
 
