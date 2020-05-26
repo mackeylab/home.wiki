@@ -21,7 +21,10 @@ You may also need a project directory to do your analyses in. See here for how g
 -Duo Authenticate (you should already have this for Penn generally): http://www.uphs.upenn.edu/network/
 
 -The VPN client (BIG-IP Edge client): https://sbia-wiki.uphs.upenn.edu/wiki/index.php/Remote_Access --> Penn VPN Preferred (MAC) 
+
 -x11 quartz (to open GUI applications like Freeview) : https://www.xquartz.org
+
+-SSHFS and FUSE: https://osxfuse.github.io/
 
 -Fetch (an application I like for secure file transfer): https://www.isc.upenn.edu/how-to/fetch
 
