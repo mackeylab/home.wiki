@@ -24,7 +24,7 @@ You may also need a project directory to do your analyses in. See here for how g
 
 -x11 quartz (to open GUI applications like Freeview) : https://www.xquartz.org
 
--SSHFS and FUSE: https://osxfuse.github.io/
+-SSHFS and FUSE (for mounting locally): https://osxfuse.github.io/
 
 -Fetch (an application I like for secure file transfer): https://www.isc.upenn.edu/how-to/fetch
 
