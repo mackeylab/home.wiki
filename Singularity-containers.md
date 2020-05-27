@@ -14,14 +14,19 @@ PATH=${SINGULARITY_PATH}:${PATH}
 First, you have to get a container. You can get a container from [Docker Hub](https://hub.docker.com/) (Singularity containers are similar to Docker containers, if you've heard of those), with the command below.
 
 ```
-singularity build <name-of-container-and-version>.simg docker://<dockerhub-location>:<version>
+singularity build <name-of-container-and-version>.sif docker://<dockerhub-location>:<version>
 ```
 
 Here's an example, pulling the `heudiconv` container:
 ```
-singularity build /my-location/heudiconv-0.5.4.simg docker://nipy/heudiconv:0.5.4
+singularity build /my-location/heudiconv-0.5.4.sif docker://nipy/heudiconv:0.5.4
 ```
 
+On CUBIC, you need to set `SINGULARITY_TMPDIR` and `SINGULARITY_CACHEDIR` before building, add these two lines to your `.bashrc`:
+```
+export SINGULARITY_TMPDIR=$SBIA_TMPDIR
+export SINGULARITY_CACHEDIR=$SBIA_TMPDIR
+```
 # Using a container 
 
 When you use a container, you need to **bind**, or connect, the folders on your local filesystem (or the cluster filesystem) to the container. This allows processes that are run inside the container to access the data/folders that you want to run those processes on. 
