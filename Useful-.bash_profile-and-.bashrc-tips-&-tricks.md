@@ -51,21 +51,11 @@ Add your specific Miniconda path if it's not working straight out the box
 PATH=$PATH:/data/jag/bassett_lab/me/miniconda3
 PATH=/data/jag/bassett_lab/me/miniconda3/bin:$PATH
 ```
-Open FSLeyes with one word
-```
-FSLEYES=$CFNAPPS/fsleyes/5.0.10/fsleyes/bin
-PATH=${FSLEYES}:${PATH}
-alias fsleyes='/share/apps/fsleyes/5.0.10/fsleyes'
-```
 Using Singularity on the cluster
 ```
-## fmriprep and singularity
-SINGULARITY_PATH=/share/apps/singularity/2.5.1/bin
-PATH=${SINGULARITY_PATH}:${PATH}
-
 ## Singularity build environment
-SINGULARITY_CACHEDIR=/data/picsl/mackey_group/singularity #keep Singularity from creating singularity .tar dirs in home dir
-SINGULARITY_TMPDIR=${TMPDIR} #see if this works to use a local compute node tmp dir instead of home dir
+SINGULARITY_CACHEDIR=${SBIA_TMPDIR} #keep Singularity from creating singularity .tar dirs in home dir
+SINGULARITY_TMPDIR=${SBIA_TMPDIR} #see if this works to use a local compute node tmp dir instead of home dir
 export SINGULARITY_CACHEDIR 
 export SINGULARITY_TMPDIR
 ```
