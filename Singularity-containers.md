@@ -45,6 +45,16 @@ singularity run --cleanenv -B /data/jux/mackey_group/public_data/ABCD:/mnt /data
 
 This runs the `bids-validator-v1.4.0.simg` container on a folder called `bids_release2_site14site20`, which exists at `/data/jux/mackey_group/public_data/ABCD/bids_release2_site14site20/`. Notice I bound the folder above `bids_release2_site14site20` to `/mnt` in the container.
 
+# Running Freesurfer in a container
+
+There is a Freesurfer container in the main CBPD data directory at `/cbica/projects/cbpd_main_data/tools/singularity/freesurfer-6.0.0.sif`. I *highly recommend* using this container to run Freesurfer 6.0.0, as this should take care of any version dependencies that might differ on CUBIC.
+
+There is a script in `/cbica/projects/cbpd_main_data/tools/singularity` called `script_to_run_freesurfer` that should allow you to run Freesurfer on the input data of your choice using this container. To make things even easier, add the line below to your `~/.bashrc` file. Then, you can run Freesurfer commands of your choice (including `recon-all`) using this container, just by using the command `freesurfer_container` on the command line before your command.
+
+```
+alias freesurfer_container="singularity run --cleanenv -B /cbica/projects/cbpd_main_data/license.txt:/opt/freesurfer/license.txt,/cbica/software/external/matlab/mcr/v711/:/opt/freesurfer/MCRv80 /cbica/projects/cbpd_main_data/tools/singularity/freesurfer-6.0.0.sif" 
+```
+
 # Troubleshooting
 
 For really large containers, you may need to build them using a `qlogin` session with more memory, if building them throws an error.
