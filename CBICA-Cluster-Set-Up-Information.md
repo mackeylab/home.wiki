@@ -10,7 +10,7 @@ CBICA Request Tracker (**must be on VPN, get help and ask questions after checki
 # Getting Started
 ## Getting an account:
 
-For a VPN Account, visit https://sbia-wiki.uphs.upenn.edu/wiki/index.php/Remote_Access#Requesting_a_VPN_Account. Likely, you do not have a UPHS account yet, and you will have to e-mail Margaret (margaret.ryan@pennmedicine.upenn.edu) with the following form filled out: https://cfn.upenn.edu/CfN2014VPNinstructions.docx
+For a VPN Account, visit https://sbia-wiki.uphs.upenn.edu/wiki/index.php/Remote_Access#Requesting_a_VPN_Account. Likely, you do not have a UPHS account yet, and you will have to e-mail Margaret (margaret.ryan@pennmedicine.upenn.edu) with the following form filled out: https://cfn.upenn.edu/CfN2014VPNinstructions.docx . This allows you to log in to the BIG-IP VPN using your UPHS username and password, and thus access CBICA/CUBIC official documentation (see above).
 
 To create a new CUBIC account, please use the RT Tracker (https://cbica-portal.uphs.upenn.edu/rt/, must be on UPHS VPN) to submit a request for a new account, using your UPHS username as the new account. To add your account to one of our Mackey Lab shared data directories (`cbpd_main_data` or `bpd_main_data`), submit a ticket with the specified information under "Project Access", and include Dylan Tisdall's email in the cc line. Incoming RAs who need cluster access can be handled this way.
 
@@ -45,9 +45,9 @@ Once you have a cluster account, and you have a VPN account, you can now log ont
 # Using the Cluster
 ## Steps to log on to cluster: 
 
-Connect to the hospital VPN through BIG-IP FIX. Click this, then hover over UPHS, then click connect. You type in your UPHS VPN account information here. Use Duo Authenticate to confirm you're you. Make sure you are connected.
+Connect to the UPHS VPN through BIG-IP FIX VPN. Click this, then hover over UPHS, then click connect. You type in your UPHS VPN account information here. Use Duo Authenticate to confirm you're you. Make sure you are connected.
 
-Open a terminal window. Once a terminal window is open, you can log onto CUBIC with the command line `ssh -Y username@cbica-cluster.uphs.upenn.edu`. Enter your password. 
+Open a terminal window. Once a terminal window is open, you can log onto CUBIC with the command line `ssh -Y username@cubic-login.uphs.upenn.edu`. Enter your password. 
 You are now in the terminal and should see something like this!
 
 ![](https://github.com/mackeylab/home/blob/master/Screen%20Shot%202020-04-28%20at%201.03.44%20PM.png)
