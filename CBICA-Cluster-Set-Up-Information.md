@@ -12,7 +12,7 @@ CBICA Request Tracker (**must be on VPN, get help and ask questions after checki
 
 For a CBICA account, e-mail Dylan Tisdall with your name and that you are trying to join the existing group for Allyson Mackey and use its shared data directory (`cbpd_main_data` or `bpd_main_data`). CC Allyson so she can approve your request.
 
-For a VPN Account, visit https://sbia-wiki.uphs.upenn.edu/wiki/index.php/Remote_Access#Requesting_a_VPN_Account. Likely, you do not have a UPHS account yet, and you will have to e-mail Margaret (ryanm@mail.med.upenn.edu) with the following form filled out: https://cfn.upenn.edu/CfN2014VPNinstructions.docx
+For a VPN Account, visit https://sbia-wiki.uphs.upenn.edu/wiki/index.php/Remote_Access#Requesting_a_VPN_Account. Likely, you do not have a UPHS account yet, and you will have to e-mail Margaret (margaret.ryan@pennmedicine.upenn.edu) with the following form filled out: https://cfn.upenn.edu/CfN2014VPNinstructions.docx
 
 You may also need a project directory to do your analyses in. See here for how groups and permissions on CUBIC work: https://sbia-wiki.uphs.upenn.edu/wiki/index.php/Research_Projects#Use_of_Group_Membership
 
