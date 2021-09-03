@@ -1,3 +1,12 @@
+## MrPeek
+
+View niftis inline in the terminal! This is installed on CUBIC. You need to use a different terminal (for MacOS, download and install [iTerm2](https://iterm2.com/downloads.html)). Then use iTerm2 to log on instead of Terminal, and happily view your images GUI-free.
+
+```
+mrpeek mynifti.nii
+Q #To quit
+```
+
 ## tmux
 
 Split your terminal, as well as preserve sessions
