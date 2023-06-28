@@ -2,7 +2,17 @@ This information is current as of June, 2023.
 
 ## Mackey Lab project data directory: /cbica/projects/cbpd_main_data
 
-Important subdirectories within cbpd_main_data:
+As a Mackey Lab member, you will have your own username & account that is part of the cbpdmaindata group on CUBIC. Your home directory will be located at /cbica/home/username. The lab’s project directory is located at /cbica/projects/cbpd_main_data. 
+
+When working in the project directory, you can either use your personal account, or use sudo to “become” the cbpdmaindata user. Information on the use of sudo on CUBIC is available [here](https://cbica-wiki.uphs.upenn.edu/wiki/index.php/Research_Projects#Use_of_sudo_and_sudox_to_Become_a_Project_Owner).
+To become the project user, once already logged into CUBIC, run the command: 
+`sudo -u cbpdmaindata sudosh` or
+`sudo -u cbpdmaindata bash`
+You will then be prompted to enter your own password.
+
+The benefit of working as the project user is that it keeps file and directory ownership consistent, so that we do not run into permission problems. For example, all BIDS preprocessing is done as the cbpdmaindata project user so that everyone who is part of our group can access these files. It is not possible to use ssh to mount the cluster locally as the cbpdmaindata user. 
+
+## Important subdirectories within cbpd_main_data:
 
 ***
 
@@ -11,7 +21,7 @@ Important subdirectories within cbpd_main_data:
 
 ***
 
-###  CBPD_bids/ 
+###  CBPD_bids/
 * [see README file in this directory]
 * Contains all Mackey Lab neuroimaging data processed in BIDS format. 
 * At the top level, each subject’s directory is named with the conventional format sub-CBPDXXXX, and longitudinal data is nested within each subject under ses-01, ses-02, ses-03, etc. 
